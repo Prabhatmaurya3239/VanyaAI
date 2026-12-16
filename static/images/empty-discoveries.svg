@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="No wildlife discoveries yet illustration">
+  <defs>
+    <linearGradient id="bgSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF4EE"/>
+      <stop offset="100%" stop-color="#F7F9F6"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="300" height="200" rx="24" fill="url(#bgSoft)" stroke="#E2E8E0" stroke-width="2"/>
+  <!-- Rolling Savanna & Forest Hills -->
+  <path d="M22 168C68 136 122 140 164 162C206 184 256 146 298 158V192C298 198 292 202 286 202H34C27 202 22 197 22 190V168Z" fill="#D8E8DA"/>
+  <path d="M22 178C80 156 140 174 202 166C244 160 276 172 298 178V192C298 198 292 202 286 202H34C27 202 22 197 22 190V178Z" fill="#B7D7BF"/>
+  <!-- Sun in Warm Amber -->
+  <circle cx="248" cy="58" r="22" fill="#FEF3C7"/>
+  <circle cx="248" cy="58" r="14" fill="#F59E0B"/>
+  <!-- Stylized Trees -->
+  <path d="M64 158V118M64 128L52 118M64 134L76 124" stroke="#1B4332" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="108" r="22" fill="#2D6A4F"/>
+  <circle cx="50" cy="116" r="14" fill="#40916C"/>
+  <!-- Center Field Journal & Viewfinder Card -->
+  <rect x="112" y="64" width="96" height="96" rx="18" fill="#FFFFFF" stroke="#E2E8E0" stroke-width="2.5"/>
+  <circle cx="160" cy="108" r="26" fill="#EEF4EE" stroke="#2D6A4F" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <!-- Camera + Leaf Emblem -->
+  <rect x="142" y="98" width="36" height="24" rx="6" fill="#1B4332"/>
+  <circle cx="160" cy="110" r="7" fill="#F59E0B"/>
+  <circle cx="160" cy="110" r="3.5" fill="#1B4332"/>
+  <path d="M174 86C166 86 161 90 159 96C166 96 172 92 174 86Z" fill="#40916C"/>
+  <!-- Paw Prints Trail -->
+  <circle cx="228" cy="176" r="3.5" fill="#2D6A4F" opacity="0.55"/>
+  <circle cx="240" cy="172" r="3" fill="#2D6A4F" opacity="0.4"/>
+  <circle cx="252" cy="178" r="2.5" fill="#2D6A4F" opacity="0.3"/>
+</svg>

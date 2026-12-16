@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login | VanyaAI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-1 my-lg-2">
+    <div class="col-xl-10">
+        <div class="auth-shell-card">
+            <div class="row g-0 align-items-stretch">
+                <!-- Left Visual & Benefits Column -->
+                <div class="col-lg-5 auth-visual-panel p-4 p-xl-4 d-flex flex-column justify-content-center gap-3">
+                    <div class="d-inline-flex align-items-center gap-2">
+                        <img src="{% static 'images/vanyaai-logo.svg' %}"
+                             alt="VanyaAI logo"
+                             class="flex-shrink-0 d-block"
+                             width="40"
+                             height="40">
+                        <span class="fs-4 text-white brand-wordmark">Vanya<span class="brand-wordmark-accent">AI</span></span>
+                    </div>
+
+                    <div>
+                        <span class="vanya-promo-pill mb-2">
+                            <i class="bi bi-compass-fill" aria-hidden="true"></i> Family Wildlife Companion
+                        </span>
+                        <h3 class="fw-bold text-white mb-2">Welcome Back, Explorer</h3>
+                        <p class="vanya-dark-subtext small mb-0">
+                            Sign in to revisit your family&rsquo;s wildlife discoveries, species dossiers, and English &amp; Hindi voice guide.
+                        </p>
+                    </div>
+
+                    <div class="d-none d-lg-block">
+                        <div class="ratio ratio-4x3 rounded-3 overflow-hidden border border-light border-opacity-25 shadow-sm mb-3">
+                            <img src="{% static 'images/auth-wildlife-companion.jpg' %}"
+                                 alt="Parent and child exploring wildlife by a forest lake"
+                                 class="w-100 h-100 object-fit-cover">
+                        </div>
+
+                        <div class="auth-benefit-list">
+                            <div class="auth-benefit-item">
+                                <i class="bi bi-check-circle-fill text-warning flex-shrink-0" aria-hidden="true"></i>
+                                <span>Access your permanent discovery archive</span>
+                            </div>
+                            <div class="auth-benefit-item">
+                                <i class="bi bi-check-circle-fill text-warning flex-shrink-0" aria-hidden="true"></i>
+                                <span>Verified facts from GBIF &amp; MediaWiki</span>
+                            </div>
+                            <div class="auth-benefit-item">
+                                <i class="bi bi-check-circle-fill text-warning flex-shrink-0" aria-hidden="true"></i>
+                                <span>Continue voice Q&amp;A anytime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Login Form Column -->
+                <div class="col-lg-7 bg-white p-4 p-md-5 d-flex flex-column justify-content-center">
+                    <div class="mb-4">
+                        <span class="badge bg-success-subtle text-forest border border-success-subtle mb-2 px-3 py-1 rounded-pill">
+                            <i class="bi bi-shield-lock me-1" aria-hidden="true"></i> Account Sign In
+                        </span>
+                        <h3 class="fw-bold mb-1" style="color: var(--brand-forest-dark);">Sign in to VanyaAI</h3>
+                        <p class="text-muted small mb-0">Continue your zoo and nature learning adventures.</p>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {% if next %}
+                            <input type="hidden" name="next" value="{{ next }}">
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-dark mb-1">Username</label>
+                            <div class="vanya-input-group">
+                                <span class="vanya-input-icon">
+                                    <i class="bi bi-person" aria-hidden="true"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Enter your username"
+                                    name="username"
+                                    required
+                                    autocomplete="username"
+                                    aria-label="Username">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-dark mb-1">Password</label>
+                            <div class="vanya-input-group">
+                                <span class="vanya-input-icon">
+                                    <i class="bi bi-lock" aria-hidden="true"></i>
+                                </span>
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    placeholder="Enter your password"
+                                    id="loginPassword"
+                                    name="password"
+                                    required
+                                    autocomplete="current-password"
+                                    aria-label="Password">
+                                <button class="vanya-input-toggle" type="button" id="togglePasswordBtn" aria-label="Toggle password visibility">
+                                    <i class="bi bi-eye" id="eyeIcon" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label small text-muted" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="{% url 'forgot_password' %}" class="small text-decoration-none text-forest fw-semibold">
+                                Forgot password?
+                            </a>
+                        </div>
+
+                        <button type="submit" class="btn btn-forest w-100 py-3 fw-bold shadow-sm">
+                            <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i> Sign In
+                        </button>
+                    </form>
+
+                    <div class="d-flex align-items-center my-4">
+                        <hr class="flex-grow-1 my-0">
+                        <span class="px-3 text-muted small">or</span>
+                        <hr class="flex-grow-1 my-0">
+                    </div>
+
+                    <div class="text-center">
+                        <p class="small text-muted mb-0">
+                            Don't have an account yet?
+                            <a href="{% url 'register' %}" class="text-forest fw-bold text-decoration-none">
+                                Register (Get 5 Free Credits)
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleBtn = document.getElementById('togglePasswordBtn');
+    const passwordInput = document.getElementById('loginPassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    if (toggleBtn && passwordInput && eyeIcon) {
+        toggleBtn.addEventListener('click', function() {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('bi-eye');
+                eyeIcon.classList.add('bi-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('bi-eye-slash');
+                eyeIcon.classList.add('bi-eye');
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

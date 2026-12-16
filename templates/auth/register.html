@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create Account | VanyaAI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-1 my-lg-2">
+    <div class="col-xl-10">
+        <div class="auth-shell-card">
+            <div class="row g-0 align-items-stretch">
+                <!-- Left Visual & Benefits Column -->
+                <div class="col-lg-5 auth-visual-panel p-4 p-xl-4 d-flex flex-column justify-content-center gap-3">
+                    <div class="d-inline-flex align-items-center gap-2">
+                        <img src="{% static 'images/vanyaai-logo.svg' %}"
+                             alt="VanyaAI logo"
+                             class="flex-shrink-0 d-block"
+                             width="40"
+                             height="40">
+                        <span class="fs-4 text-white brand-wordmark">Vanya<span class="brand-wordmark-accent">AI</span></span>
+                    </div>
+
+                    <div>
+                        <span class="vanya-promo-pill mb-2">
+                            <i class="bi bi-stars" aria-hidden="true"></i> 5 Free Discovery Credits
+                        </span>
+                        <h3 class="fw-bold text-white mb-2">Turn Curiosity Into Discovery</h3>
+                        <p class="vanya-dark-subtext small mb-0">
+                            Identify zoo and wild animals from photos and answer every question your kids ask in English or Hindi.
+                        </p>
+                    </div>
+
+                    <div class="d-none d-lg-block">
+                        <div class="ratio ratio-4x3 rounded-3 overflow-hidden border border-light border-opacity-25 shadow-sm mb-3">
+                            <img src="{% static 'images/auth-wildlife-companion.jpg' %}"
+                                 alt="Parent and child watching deer and birds by a forest lake"
+                                 class="w-100 h-100 object-fit-cover">
+                        </div>
+
+                        <div class="auth-benefit-list">
+                            <div class="auth-benefit-item">
+                                <i class="bi bi-check-circle-fill text-warning flex-shrink-0" aria-hidden="true"></i>
+                                <span>Instant photo ID for zoo, park &amp; safari wildlife</span>
+                            </div>
+                            <div class="auth-benefit-item">
+                                <i class="bi bi-check-circle-fill text-warning flex-shrink-0" aria-hidden="true"></i>
+                                <span>Verified facts from GBIF &amp; MediaWiki</span>
+                            </div>
+                            <div class="auth-benefit-item">
+                                <i class="bi bi-check-circle-fill text-warning flex-shrink-0" aria-hidden="true"></i>
+                                <span>Voice Q&amp;A out loud in English &amp; Hindi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Registration Form Column -->
+                <div class="col-lg-7 bg-white p-4 p-md-5 d-flex flex-column justify-content-center">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <div>
+                            <h3 class="fw-bold mb-1" style="color: var(--brand-forest-dark);">Create Your Account</h3>
+                            <p class="text-muted small mb-0">Start exploring wildlife with 5 free discovery credits.</p>
+                        </div>
+                        <span class="vanya-promo-pill-light d-lg-none">
+                            <i class="bi bi-stars" aria-hidden="true"></i> 5 Free Credits
+                        </span>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label class="form-label small fw-semibold text-dark mb-1">First Name</label>
+                                <input
+                                    type="text"
+                                    class="form-control vanya-field-control"
+                                    placeholder="First name"
+                                    name="first_name"
+                                    autocomplete="given-name">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label small fw-semibold text-dark mb-1">Last Name</label>
+                                <input
+                                    type="text"
+                                    class="form-control vanya-field-control"
+                                    placeholder="Last name"
+                                    name="last_name"
+                                    autocomplete="family-name">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-dark mb-1">Username <span class="text-danger">*</span></label>
+                            <div class="vanya-input-group">
+                                <span class="vanya-input-icon">
+                                    <i class="bi bi-person" aria-hidden="true"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Choose a unique username"
+                                    name="username"
+                                    required
+                                    autocomplete="username"
+                                    aria-label="Username">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-dark mb-1">Email Address</label>
+                            <div class="vanya-input-group">
+                                <span class="vanya-input-icon">
+                                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                                </span>
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    placeholder="name@example.com"
+                                    name="email"
+                                    autocomplete="email"
+                                    aria-label="Email address">
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6">
+                                <label class="form-label small fw-semibold text-dark mb-1">Password <span class="text-danger">*</span></label>
+                                <div class="vanya-input-group">
+                                    <span class="vanya-input-icon">
+                                        <i class="bi bi-lock" aria-hidden="true"></i>
+                                    </span>
+                                    <input
+                                        type="password"
+                                        class="form-control"
+                                        placeholder="Min 6 characters"
+                                        id="registerPassword"
+                                        name="password"
+                                        required
+                                        autocomplete="new-password"
+                                        aria-label="Password">
+                                    <button type="button" class="vanya-input-toggle" data-toggle-target="registerPassword" aria-label="Toggle password visibility">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label small fw-semibold text-dark mb-1">Confirm Password <span class="text-danger">*</span></label>
+                                <div class="vanya-input-group">
+                                    <span class="vanya-input-icon">
+                                        <i class="bi bi-shield-check" aria-hidden="true"></i>
+                                    </span>
+                                    <input
+                                        type="password"
+                                        class="form-control"
+                                        placeholder="Repeat password"
+                                        id="registerConfirmPassword"
+                                        name="confirm_password"
+                                        required
+                                        autocomplete="new-password"
+                                        aria-label="Confirm Password">
+                                    <button type="button" class="vanya-input-toggle" data-toggle-target="registerConfirmPassword" aria-label="Toggle confirm password visibility">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-forest w-100 py-3 fw-bold shadow-sm">
+                            <i class="bi bi-check2-circle me-2" aria-hidden="true"></i> Create Account &amp; Claim 5 Free Credits
+                        </button>
+                    </form>
+
+                    <div class="d-flex align-items-center my-3">
+                        <hr class="flex-grow-1 my-0">
+                        <span class="px-3 text-muted small">or</span>
+                        <hr class="flex-grow-1 my-0">
+                    </div>
+
+                    <div class="text-center">
+                        <p class="small text-muted mb-0">
+                            Already have an account?
+                            <a href="{% url 'login' %}" class="text-forest fw-bold text-decoration-none">
+                                Login Here
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.vanya-input-toggle').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-toggle-target');
+            const input = document.getElementById(targetId);
+            const icon = this.querySelector('i');
+            if (!input || !icon) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
